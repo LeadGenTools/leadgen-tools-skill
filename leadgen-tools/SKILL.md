@@ -126,6 +126,7 @@ Every teammate's agent uses a key of the same account, so they share one prospec
   `reply` stops that person's running campaign sequences; `not_interested` / `opt_out` also put them on the
   do-not-contact list. `GET activity?email=|linkedin=|lead_id=` → the merged timeline (agents + campaign emails +
   replies) and the verdict for now.
+- Campaigns ask the same memory: before a first email, anyone the organization already contacted (another campaign, an agent's touch, a reply or a "no" anywhere) is skipped, so launching a list never writes to the same person twice.
 - Email at volume through a campaign, not from a personal mailbox: campaigns rotate the team's mailboxes, keep
   daily limits, check every address before the first email and stop follow-ups on any reply.
 
