@@ -8,6 +8,7 @@ https://leadgen.tools/v2/api/v1/. With the bundled client: `{baseDir}/scripts/le
 - [Conventions](#conventions) — auth, responses, errors, credits, caching, limits
 - Find prospects: [companies](#companies) · [people](#people) · [crawl](#crawl) · [search](#search) · [ads](#ads) · [places/search](#placessearch) · [places/reviews](#placesreviews)
 - Organize and clean: [projects](#projects) · [leads](#leads) · [verify](#verify)
+- Team memory: [contact_check](#contact_check) · [prospects](#prospects) · [activity](#activity)
 - Send: [accounts](#accounts) · [campaigns](#campaigns) · [campaigns/generate](#campaignsgenerate) · [campaigns/steps](#campaignssteps) · [campaigns/launch](#campaignslaunch) · [campaigns/control](#campaignscontrol) · [campaigns/status](#campaignsstatus) · [campaigns/recipients](#campaignsrecipients)
 
 ---
@@ -326,6 +327,28 @@ Each result: `position`, `title`, `url`, `ad_text`, `search_engine`, `first_seen
 Checks: format, domain/MX, SPF/DKIM/DMARC, disposable list, SMTP mailbox check.
 
 ---
+
+## Team memory
+
+Free. Every teammate's agent uses a key of the same account, so they share one list and one timeline.
+
+### contact_check
+
+`GET contact_check?email=…[&linkedin=…][&website=…]`, `GET contact_check?emails=a,b` or `POST contact_check {"items":[{"email","linkedin","website"}]}` (max 200).
+Per item: `verdict` ok | wait | blocked, `can_contact`, `reasons[] {code, detail, at, by?}`, `last_touch`, `known {lead_id, project}`.
+Codes: blocked = `suppressed`, `bounced`, `said_no`; wait = `in_sequence`, `replied`, `recently_contacted` (30 days), `linkedin_invited|accepted|messaged`, `whatsapp_sent`, `company_contacted`.
+Contact only `ok`.
+
+### prospects
+
+`POST prospects {"agent","project"|"project_id","prospects":[{"email","name","title","company","website","linkedin","phone","notes","source"}]}` (max 200; email or LinkedIn required; default project "Agent prospects").
+Per prospect `status` added | duplicate | invalid, `lead_id`, `project`, `check {verdict, reasons}`. `GET prospects?q=…&limit=50` searches the list.
+
+### activity
+
+`POST activity {"type","email"|"linkedin"|"lead_id","channel","text","agent"}` or `{"events":[…]}` (max 100).
+Types: `email_sent`, `linkedin_invite`, `linkedin_accepted`, `linkedin_message`, `whatsapp_sent`, `call`, `meeting`, `reply` (stops their campaign sequences), `note`, `not_interested` / `opt_out` (do-not-contact for everyone).
+`GET activity?email=…|linkedin=…|lead_id=…` → `timeline[]` (agents + campaign emails + replies, newest first) and `now {verdict, reasons}`.
 
 ## Send
 

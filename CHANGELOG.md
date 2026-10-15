@@ -2,6 +2,14 @@
 
 All notable changes to the LeadGen.tools skill. Versions follow [semver](https://semver.org).
 
+## 1.3.0 · 2026-10-15
+
+- Team memory for several agents on one account: `contact_check` (ok / wait / blocked before contacting anyone),
+  `prospects` (one shared list, duplicates across the team), `activity` (log LinkedIn / WhatsApp / calls / external
+  emails / replies / "no", one timeline per person; a reply or a "no" stops campaign emails for everyone).
+- Golden rule 9: check before contacting, save what you find, log what you do.
+- An MCP server for the same API: `npx -y leadgen-tools-mcp` with `LEADGEN_API_KEY`.
+
 ## 1.2.2 · 2026-10-02
 
 - README links the public page that shows how the skill works (leadgen.tools/v2/try/agents); install instructions

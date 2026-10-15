@@ -33,6 +33,9 @@ You bring the judgment and the schedule; LeadGen.tools does the data and the sen
 | **Know who's interested**: replies classified interested / meeting / question / not interested / out of office… with summary and text | `campaigns/recipients?category=hot` |
 | **Pause, resume, cancel, edit** campaigns; track sent, replies, bounces | `campaigns/control`, `campaigns/steps`, `campaigns/status` |
 | **LinkedIn after the email**: invite with a note → they accept → one message → their reply, in the user's signed-in browser; the API keeps each person's state and tells you the next action; a LinkedIn reply stops the emails | `campaigns/linkedin` — free |
+| **Check before contacting anyone** (email, LinkedIn, WhatsApp, phone): ok / wait / blocked, with why (do-not-contact list, bounced, said no, replied, in a sequence, contacted by a teammate's agent in the last 30 days, a colleague at that company contacted) | `contact_check` — free |
+| **Save prospects found anywhere** (LinkedIn, maps, a website, a directory) to the team's one list; duplicates across the team are reported with where they are | `prospects` — free |
+| **Log what you did outside campaigns** (LinkedIn invitation/message, WhatsApp, an email from the user's own mailbox, a call, their answer, a "no") and read **one timeline per person**; a reply or a "no" stops their campaign emails for everyone | `activity` — free |
 | **WhatsApp after the email**: decision makers' phones in international format, whether they're on WhatsApp, the message and a link that opens the chat with it typed | `campaigns/whatsapp` — free |
 
 Ready-made automations (weekly prospecting, morning reply briefing, account-based lists, city-by-city
@@ -97,6 +100,34 @@ Read `credits_used` on every call and keep a running total to report.
    have enough. Repeating a `companies`/`people` call within 30 days doesn't charge again, so retrying
    after a timeout is safe.
 8. **Don't name the data sources.** Say "LeadGen.tools" or "its data partners".
+9. **You are one of several agents on the account.** Before writing to, inviting or messaging anyone:
+   `POST contact_check` and contact only `verdict: "ok"` (`wait` = a teammate or a campaign is on it, `blocked` =
+   never). Save every prospect you find with `POST prospects` (pass `agent`, e.g. "Ana's Claude"). Right after
+   anything you do outside a LeadGen.tools campaign, `POST activity`. See *Team memory* below.
+
+## Team memory (several people, several agents, one account)
+
+Every teammate's agent uses a key of the same account, so they share one prospect list and one timeline.
+
+```bash
+{baseDir}/scripts/leadgen.sh POST contact_check '{"items":[{"email":"ana@clinic.com"},{"linkedin":"https://www.linkedin.com/in/ana-lopez"}]}'
+{baseDir}/scripts/leadgen.sh POST prospects '{"agent":"Ana'"'"'s Claude","project":"Dentists Austin","prospects":[{"name":"Ana Lopez","title":"Owner","company":"Bright Dental","website":"brightdental.com","email":"ana@brightdental.com","linkedin":"https://www.linkedin.com/in/ana-lopez","source":"LinkedIn search"}]}'
+{baseDir}/scripts/leadgen.sh POST activity '{"type":"linkedin_invite","email":"ana@brightdental.com","text":"the note you sent","agent":"Ana'"'"'s Claude"}'
+{baseDir}/scripts/leadgen.sh GET activity email=ana@brightdental.com
+```
+
+- `contact_check` → per person `verdict` (`ok` | `wait` | `blocked`), `can_contact`, `reasons[]` (`suppressed`,
+  `bounced`, `said_no`, `replied`, `in_sequence`, `recently_contacted`, `linkedin_invited`…, `whatsapp_sent`,
+  `company_contacted`) with dates and who, `last_touch`, and `known` (the prospect's `lead_id` and project). Max 200 per call.
+- `prospects` POST → per prospect `added` | `duplicate` (with where it already is) | `invalid`, plus its check.
+  An email or a LinkedIn URL is required. Default project "Agent prospects". `GET prospects?q=` searches the list.
+- `activity` POST types: `email_sent`, `linkedin_invite`, `linkedin_accepted`, `linkedin_message`,
+  `whatsapp_sent`, `call`, `meeting`, `reply`, `note`, `not_interested`, `opt_out` (also `{"events":[…]}`, max 100).
+  `reply` stops that person's running campaign sequences; `not_interested` / `opt_out` also put them on the
+  do-not-contact list. `GET activity?email=|linkedin=|lead_id=` → the merged timeline (agents + campaign emails +
+  replies) and the verdict for now.
+- Email at volume through a campaign, not from a personal mailbox: campaigns rotate the team's mailboxes, keep
+  daily limits, check every address before the first email and stop follow-ups on any reply.
 
 ## Send with LeadGen.tools or export?
 
