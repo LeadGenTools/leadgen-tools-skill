@@ -23,6 +23,7 @@ $LG POST verify '{"emails":["info@acme.com"]}'
 6. [Poll campaign status and replies](#6-poll-campaign-status-and-replies)
 7. [Other sources: search, ads, one website](#7-other-sources-search-ads-one-website)
 8. [LinkedIn and WhatsApp after the email](#8-linkedin-and-whatsapp-after-the-email)
+9. [A list of names: trade-show exhibitors, awards, rankings](#9-a-list-of-names-trade-show-exhibitors-awards-rankings)
 
 ---
 
@@ -230,3 +231,21 @@ any browser agent). The API keeps the state; you do the clicks.
 **WhatsApp**, a few days after the email and only for people who haven't replied:
 `GET campaigns/whatsapp campaign_id=8 only=likely` → open `whatsapp_web_link` → check the typed message →
 send → `POST … "state": "sent"` (or `no_whatsapp`). 10–15 a day at most, 1–3 min apart.
+
+## 9. A list of names: trade-show exhibitors, awards, rankings
+
+Example: "the robotics brands exhibiting at CES 2027, and who handles press and events at each".
+
+1. **Get the names** from the public source (the event's exhibitor directory, the awards page, the user's
+   spreadsheet). Keep what each company does: it helps pick the right one and the right person.
+2. **Narrow it with the user** before spending: e.g. only companies that build robots, not chips or sensors.
+3. **Websites**: `POST /resolve.php` in batches of 50 with `context` ("CES 2027 exhibitor, robotics"). Drop
+   `website: null`; check `low` confidence by its title.
+4. **Who to write to**: `people` per domain with `want=1-2`, an `offer` that says what you ask for and an `ideal`
+   naming the role, e.g. `offer="Video coverage of their robots at CES 2027: booth filming, interviews, sponsored
+   videos"`, `ideal="PR, communications, marketing or events lead"`. Quote the credits first (2 per person with a
+   verified email); `lookup=false` gives names and titles for 1.
+5. **Save** everyone with `prospects` (project named after the list) and `contact_check` them.
+6. **Campaign**: write the sequence around the event (dates, booth, what you offer), create it as a draft,
+   show it to the user, launch only on their OK. Event lists go cold fast: start 4-6 weeks before the show.
+

@@ -6,7 +6,7 @@ https://leadgen.tools/v2/api/v1/. With the bundled client: `{baseDir}/scripts/le
 ## Contents
 
 - [Conventions](#conventions) — auth, responses, errors, credits, caching, limits
-- Find prospects: [companies](#companies) · [people](#people) · [crawl](#crawl) · [search](#search) · [ads](#ads) · [places/search](#placessearch) · [places/reviews](#placesreviews)
+- Find prospects: [companies](#companies) · [people](#people) · [resolve](#resolve) · [crawl](#crawl) · [search](#search) · [ads](#ads) · [places/search](#placessearch) · [places/reviews](#placesreviews)
 - Organize and clean: [projects](#projects) · [leads](#leads) · [verify](#verify)
 - Team memory: [contact_check](#contact_check) · [prospects](#prospects) · [activity](#activity)
 - Send: [accounts](#accounts) · [campaigns](#campaigns) · [campaigns/generate](#campaignsgenerate) · [campaigns/steps](#campaignssteps) · [campaigns/launch](#campaignslaunch) · [campaigns/control](#campaignscontrol) · [campaigns/status](#campaignsstatus) · [campaigns/recipients](#campaignsrecipients)
@@ -222,6 +222,22 @@ curl -s "https://leadgen.tools/v2/api/v1/people.php?api_key=$LEADGEN_API_KEY&dom
 
 - Only `A` / `A-` emails are returned. Nobody found → `people: []` + `message`, 0 credits.
 - Small businesses often have no findable person: fall back to the company email from `companies`.
+
+### resolve
+
+`POST /resolve.php` — company names → their own website. Free. Max 50 per call.
+
+```json
+{"companies": ["Agility Robotics", {"name": "Beijing Galbot Co.,Ltd.", "hint": "humanoid robots"}],
+ "context": "CES 2027 exhibitor, robotics", "country": "us"}
+```
+
+Each company comes back with `website`, `domain`, `title` (of the page found), `linkedin` (company page, when
+seen) and `confidence` `high` | `medium` | `low`, or `website: null` when no own site was found. Social networks,
+directories, marketplaces and media are never returned as a company's site. Cached and shared 90 days.
+
+- Use it for lists that come with names only: trade-show exhibitors, awards, rankings, a client's spreadsheet.
+- `low` confidence: check the title before spending credits on `people` for that domain.
 
 ### crawl
 

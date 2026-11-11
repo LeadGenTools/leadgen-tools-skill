@@ -2,6 +2,14 @@
 
 All notable changes to the LeadGen.tools skill. Versions follow [semver](https://semver.org).
 
+## 1.4.0 · 2026-11-11
+
+- `resolve`: company names → their own website, domain and LinkedIn page (free, 50 per call), for lists that come
+  with names only: trade-show exhibitors, awards, rankings, spreadsheets.
+- Workflow 9: a list of names (e.g. CES exhibitors) → websites → the right person at each → campaign.
+- MCP server 0.2.0: campaigns end to end (generate emails, create, edit steps, add leads, launch with the user's
+  confirmation, pause / resume / cancel, recipients) and `leadgen_resolve_websites`.
+
 ## 1.3.0 · 2026-10-15
 
 - Team memory for several agents on one account: `contact_check` (ok / wait / blocked before contacting anyone),
