@@ -2,6 +2,15 @@
 
 All notable changes to the LeadGen.tools skill. Versions follow [semver](https://semver.org).
 
+## 1.5.0 · 2026-11-19
+
+- `companies` with `with_emails` finds more: websites that hide their email (protected or encoded addresses), online
+  stores, contact / about / press / legal pages.
+- New in each company: `email_roles` (general, sales, press, support, hr, admin, person — pick who to write to) and
+  `site` (phones, contact page and form, address, language, platform, the marketing tools the site loads, people).
+- API keys have limits set by the account owner: credits per day, whether the key may launch campaigns, allowed IPs.
+  New errors `daily_credit_limit`, `rate_limited`, `key_cannot_send`, `ip_not_allowed`.
+
 ## 1.4.0 · 2026-11-11
 
 - `resolve`: company names → their own website, domain and LinkedIn page (free, 50 per call), for lists that come

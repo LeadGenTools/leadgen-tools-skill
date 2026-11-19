@@ -168,6 +168,11 @@ curl -s "https://leadgen.tools/v2/api/v1/companies.php?api_key=$LEADGEN_API_KEY&
 - `email_grade`: `A` verified · `A-` very likely deliverable · `null` published on the company's own
   website, not verified (verify before sending). `email_verified` is true only for `A`.
 - `email`, `email_verified`, `email_grade`, `emails`, `socials`, `description` appear only with `with_emails=true`.
+- `email_roles`: `{email: role}` — `general` (info@, contact@), `sales`, `press` (PR, marketing, partnerships, events),
+  `support`, `hr`, `admin` (billing, legal) or `person`. Write to the role that fits the message.
+- `site` (free): what the company's website says — `phones`, `contact_page`, `contact_form`, `address`, `language`,
+  `platform` (shopify, wordpress, wix…), `tech` (tools it loads: `meta_pixel`, `google_ads`, `hubspot`, `calendly`,
+  `whatsapp_button`…; ad pixels = they already spend on marketing) and `people` (`{name, title}`).
 - `email_withheld: true` on a company + `warning` on the response = found but not delivered (balance ran out).
 - Companies whose website is a social page or directory get no email.
 - `next_page_token: null` = the area is exhausted (Maps shows up to ~200 places per search); try nearby

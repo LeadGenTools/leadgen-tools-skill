@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="version" src="https://img.shields.io/badge/version-1.4.0-a3e635?style=flat-square&labelColor=111111"></a>
+  <a href="CHANGELOG.md"><img alt="version" src="https://img.shields.io/badge/version-1.5.0-a3e635?style=flat-square&labelColor=111111"></a>
   <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-ff3d8b?style=flat-square&labelColor=111111"></a>
   <img alt="OpenClaw" src="https://img.shields.io/badge/OpenClaw-ready-a3e635?style=flat-square&labelColor=111111">
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-ready-a3e635?style=flat-square&labelColor=111111">
