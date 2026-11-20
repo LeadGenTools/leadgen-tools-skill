@@ -380,7 +380,8 @@ Contact only `ok`.
 ### prospects
 
 `POST prospects {"agent","project"|"project_id","prospects":[{"email","name","title","company","website","linkedin","phone","notes","source"}]}` (max 200; email or LinkedIn required; default project "Agent prospects").
-Per prospect `status` added | duplicate | invalid, `lead_id`, `project`, `check {verdict, reasons}`. `GET prospects?q=…&limit=50` searches the list.
+Per prospect `status` added | updated | duplicate | invalid, `lead_id`, `project`, `check {verdict, reasons}`. `GET prospects?q=…&limit=50` searches the list.
+`"merge_company": true`: a named person at a company that is already in the project as a company-level row (its general address, no name) takes that row over (`updated`, the old address kept as the lead's `company_email`) instead of becoming a second row. Use it when the companies were saved first and the people found later: one row and one email per company. A LinkedIn `/company/` URL is stored as the company's page, never as a person's profile.
 
 ### activity
 

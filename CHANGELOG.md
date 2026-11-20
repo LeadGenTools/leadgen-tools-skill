@@ -4,6 +4,8 @@ All notable changes to the LeadGen.tools skill. Versions follow [semver](https:/
 
 ## 1.6.0 · 2026-11-20
 
+- `prospects` POST `merge_company: true`: a person found at a company already saved as a company-level row takes that
+  row over (status `updated`) instead of adding a second one.
 - Campaigns have **channels**: `email`, `linkedin`, `whatsapp`, in any combination (`campaigns` POST `channels`,
   `campaigns/control` action `channels`). A campaign without email sends nothing: its LinkedIn and WhatsApp lists
   show everyone from the start, people without an email address take part, and `campaigns/launch` quotes its cost
