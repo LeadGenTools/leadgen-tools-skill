@@ -383,6 +383,8 @@ Contact only `ok`.
 Per prospect `status` added | updated | duplicate | invalid, `lead_id`, `project`, `check {verdict, reasons}`. `GET prospects?q=…&limit=50` searches the list.
 `"merge_company": true`: a named person at a company that is already in the project as a company-level row (its general address, no name) takes that row over (`updated`, the old address kept as the lead's `company_email`) instead of becoming a second row. Use it when the companies were saved first and the people found later: one row and one email per company. A LinkedIn `/company/` URL is stored as the company's page, never as a person's profile.
 
+Names: send `firstname` + `lastname`, or just `name` (split at the first space). `firstname` with the full `name` also works. A person saved earlier without a last name gets it filled in when you send them again with one (`updated`, `filled: ["lastname"]`).
+
 ### activity
 
 `POST activity {"type","email"|"linkedin"|"lead_id","channel","text","agent"}` or `{"events":[…]}` (max 100).
