@@ -75,7 +75,7 @@ query string.
 | crawl | 1 per valid email found (minimum 1 if any data); 0 if cached |
 | ads | 10 if more than 7 fresh ads, else 1 per ad with an email |
 | places/search | 2 per page of ~20 places |
-| places/reviews | 1, or 0 if cached (7 days) |
+| places/reviews | 1, or 0 if cached (90 days) |
 | campaigns/generate | 1 per email generated (min 2, max 10) |
 | Campaign sending (server-side) | 1 per prospect contacted, follow-ups included |
 | projects, leads, verify, accounts, campaigns, steps, launch, control, status, recipients | 0 |
@@ -93,7 +93,7 @@ response is always the truth.
 | crawl | 14 days (same URL) |
 | ads | ads stored permanently, landing-page data 7 days |
 | places/search | live |
-| places/reviews | 7 days |
+| places/reviews | 90 days |
 | companies | Maps pages 7 days, website emails 14 days |
 | people | 30 days (same domain, company, want, offer, ideal, lang, lookup) |
 
