@@ -102,7 +102,7 @@ response is always the truth.
 No per-minute limit is enforced; per-request caps apply (companies ≤60, verify ≤20 emails, leads ≤500,
 people 1 domain). Recommended: at most 5 concurrent requests overall and **one at a time** for
 `companies` with emails (30–120 s), `people` (up to ~60 s), `crawl` (up to 2 min), `ads` (30–60 s on first
-call) and `verify` (~2–5 s per email). Use an HTTP timeout of 180 s or more.
+call) and `verify` (instant for known addresses, a few seconds for a new one). Use an HTTP timeout of 180 s or more.
 
 ---
 
@@ -339,13 +339,18 @@ Each result: `position`, `title`, `url`, `ad_text`, `search_engine`, `first_seen
 `lead_ids[i]` matches `emails[i]` and updates the lead's `verified`).
 
 ```json
-{"status": "success", "credits_used": 0, "data": {"verified": 2, "valid": 1, "invalid": 1, "results": [
-  {"email": "a@acme.com", "valid": true, "verdict": "valid", "details": {"domain_exists": true, "valid_mx": true,
-   "disposable": false, "has_a": true, "has_spf": true, "has_dkim": true, "has_dmarc": true, "deliverable": true}}
+{"status": "success", "credits_used": 0, "data": {"verified": 2, "valid": 1, "invalid": 0, "unconfirmed": 1, "results": [
+  {"email": "a@acme.com", "valid": true, "verdict": "valid", "score": 95, "cached": false, "details": {"domain_exists": true,
+   "valid_mx": true, "mail_provider": "google", "disposable": false, "accept_all": false, "role_address": false,
+   "free_mailbox": false, "has_spf": true, "has_dmarc": true, "deliverable": true}},
+  {"email": "b@acme.com", "valid": false, "verdict": "accept_all", "score": 60, "cached": true, "details": {"accept_all": true, "deliverable": null}}
 ]}}
 ```
 
-Checks: format, domain/MX, SPF/DKIM/DMARC, disposable list, SMTP mailbox check.
+`verdict`: `valid` (the mailbox exists) · `invalid` (certainly bad: never send) · `accept_all` (the domain takes any
+address, nobody can confirm it) · `unknown` (the mail server wouldn't say) · `invalid_format`. `valid` is true only for
+`valid`. A lead's `verified` becomes 1 / -1 only on `valid` / `invalid`. Answers are remembered: known addresses and
+domains come back at once (`cached`). Checks: format, throwaway services, domain mail + SPF / DMARC, accept-all, mailbox.
 
 ---
 

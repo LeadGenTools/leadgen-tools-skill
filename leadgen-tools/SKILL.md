@@ -26,7 +26,7 @@ You bring the judgment and the schedule; LeadGen.tools does the data and the sen
 | **Find companies spending on ads** for a keyword | `ads` |
 | **Read Google reviews** for a sales angle | `places/reviews` |
 | **Search the web** with operators for non-local niches | `search` |
-| **Verify emails** (syntax, domain, MX, SPF/DKIM/DMARC, disposable, mailbox) | `verify` — free |
+| **Verify emails** (mailbox, domain, SPF/DMARC, accept-all, throwaway services; remembered) | `verify` — free |
 | **Store prospects** in projects in the user's account | `projects`, `leads` — free |
 | **Write a cold email sequence** (1 email + up to 5 follow-ups, merge fields, variations) | `campaigns/generate` |
 | **Launch campaigns** from the user's connected Gmail/SMTP inboxes, rotated, business hours, daily limits | `campaigns`, `campaigns/launch` |
@@ -96,7 +96,7 @@ Read `credits_used` on every call and keep a running total to report.
 5. **Never invent data.** Report only companies, people, emails and numbers the API returned. No fake
    personalization, no made-up case studies in emails.
 6. **Go slow on slow endpoints.** One call at a time for `companies` with emails (30–120 s), `people`
-   (up to ~60 s), `crawl` (up to 2 min), `verify` (~2–5 s per email). Max 5 concurrent calls otherwise.
+   (up to ~60 s), `crawl` (up to 2 min), `verify` (a few seconds per new email). Max 5 concurrent calls otherwise.
 7. **Page with tokens.** Pass `next_page_token` back as `page_token` unchanged; stop at `null` or when you
    have enough. Repeating a `companies`/`people` call within 30 days doesn't charge again, so retrying
    after a timeout is safe.

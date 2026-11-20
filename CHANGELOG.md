@@ -2,6 +2,15 @@
 
 All notable changes to the LeadGen.tools skill. Versions follow [semver](https://semver.org).
 
+## 1.6.0 · 2026-11-20
+
+- `verify` answers with four verdicts instead of two: `valid`, `invalid` (certainly bad), `accept_all` (the domain takes
+  any address) and `unknown` (the mail server wouldn't say). Before, everything not confirmed was called invalid and
+  good addresses were thrown away. New fields: `score`, `cached`, `unconfirmed`, `details.accept_all`,
+  `details.mail_provider`, `details.role_address`, `details.free_mailbox`.
+- Answers are remembered: an address or a domain already known comes back at once.
+- Throwaway-address services are now detected (about 10,000 domains).
+
 ## 1.5.0 · 2026-11-19
 
 - `companies` with `with_emails` finds more: websites that hide their email (protected or encoded addresses), online

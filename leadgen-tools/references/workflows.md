@@ -77,11 +77,13 @@ curl -s --max-time 180 -X POST "$B/verify.php?api_key=$K" -H "Content-Type: appl
   -d '{"emails": ["hello@lakesidefamilydental.com", "info@smilesaustin.com"]}'
 ```
 
-- Max 20 emails per call; run batches sequentially (~2–5 s per email). Free.
-- Keep `verdict: "valid"`; drop `invalid`; drop `disposable: true`.
+- Max 20 emails per call; run batches sequentially (known addresses answer at once). Free.
+- Keep `verdict: "valid"`. Drop `invalid` and `invalid_format`. `accept_all` / `unknown` are not bad addresses (nobody
+  can confirm them from outside): keep them when they come from the company's own website or a named decision maker,
+  and tell the user how many are unconfirmed.
 - If the leads are already in a project, pass `lead_ids` in the same order as `emails` so each lead's
   `verified` flag is stored.
-- Report valid / invalid counts.
+- Report valid / invalid / unconfirmed counts.
 
 ## 4. Build and launch a campaign on LeadGen.tools
 
