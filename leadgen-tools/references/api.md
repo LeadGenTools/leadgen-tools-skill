@@ -24,8 +24,8 @@ https://leadgen.tools/v2/api/v1/<endpoint>.php?api_key=YOUR_KEY&...
 ```
 
 The account (and its credit balance) is resolved from the key. `user_id` is accepted for backwards
-compatibility but ignored. Every call first checks the key and that the balance is at least 1 credit
-(otherwise `402 insufficient_credits`).
+compatibility but ignored. Every call first checks the key; the endpoints that cost credits also need a balance of
+at least 1 (otherwise `402 insufficient_credits`). The free ones keep working at 0 credits.
 
 ### Request bodies
 

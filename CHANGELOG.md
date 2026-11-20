@@ -2,6 +2,21 @@
 
 All notable changes to the LeadGen.tools skill. Versions follow [semver](https://semver.org).
 
+## 1.6.1 · 2026-11-20
+
+- `campaigns/launch` `quote: true` now answers for every campaign and never starts anything (before, it was only read
+  for campaigns without email: on an email campaign it launched). For an email campaign it returns
+  `prospects_with_email`, `emails_in_sequence`, `credits` (at most 1 per prospect) and `balance`.
+- With 0 credits only the endpoints that cost credits answer `402`; the free ones keep working (pause, contact check,
+  activity, LinkedIn / WhatsApp steps).
+- `PUT campaigns/steps` changes the emails in place: what was already sent keeps its history. An email that was already
+  sent to people can be edited but not removed.
+- `campaigns/control` action `channels`: switching email back on for a campaign that already started needs a key that
+  is allowed to send.
+- `activity`: a reply, "not interested" or opt-out logged with only a LinkedIn URL now also stops the person's emails;
+  `contact_check` by LinkedIn URL also reads what happened by email. `GET activity?lead_id=` keeps an unpaid address
+  hidden.
+
 ## 1.6.0 · 2026-11-20
 
 - `prospects` POST `merge_company: true`: a person found at a company already saved as a company-level row takes that
