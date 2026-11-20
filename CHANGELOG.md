@@ -4,6 +4,12 @@ All notable changes to the LeadGen.tools skill. Versions follow [semver](https:/
 
 ## 1.6.1 · 2026-11-20
 
+- `campaigns/control` action `channels`: leaving email out on a campaign that already started shows everyone on LinkedIn
+  / WhatsApp at once, so the people not paid yet cost 1 credit each. The first call answers `409 confirm_required` with
+  the amount and changes nothing; repeat it with `"confirm": true` once the user accepted (`402` when the balance is
+  short). The answer has `prospects_charged`.
+- Starting a campaign without email charges exactly the people it newly paid for: a repeated or parallel start costs
+  nothing more. Its LinkedIn / WhatsApp lists return `unpaid`: people added since, waiting for the next start.
 - `campaigns/launch` `quote: true` now answers for every campaign and never starts anything (before, it was only read
   for campaigns without email: on an email campaign it launched). For an email campaign it returns
   `prospects_with_email`, `emails_in_sequence`, `credits` (at most 1 per prospect) and `balance`.

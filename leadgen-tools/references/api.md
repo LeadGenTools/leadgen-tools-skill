@@ -477,6 +477,9 @@ pause: active→paused · resume: paused→active · cancel: active/paused→can
 `{"campaign_id": 8, "action": "channels", "channels": ["linkedin", "whatsapp"]}` changes the channels. Leaving
 `email` out stops the campaign's emails (the LinkedIn / WhatsApp lists stay); it can be switched back on. A
 campaign started without email can't get it later (`invalid_state`): create an email campaign for that project.
+On a campaign that already started, leaving email out costs 1 credit per prospect not paid yet (their first email
+had not gone out): the first call answers `409 confirm_required` with the amount and changes nothing; send
+`"confirm": true` after the user accepted. `prospects_charged` says what was charged.
 
 ### campaigns/status
 
