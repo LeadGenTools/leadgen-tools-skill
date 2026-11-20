@@ -4,6 +4,9 @@ All notable changes to the LeadGen.tools skill. Versions follow [semver](https:/
 
 ## 1.6.1 · 2026-11-20
 
+- Prospects LeadGen.tools found keep their phone and personal LinkedIn / WhatsApp links hidden, like their email, until
+  the prospect is paid (contacted by a campaign or exported): `leads`, `prospects` search and `activity` return them
+  masked with `contact_hidden: true`. What you saved yourself (`prospects`, `leads` POST) is always visible.
 - `campaigns/control` action `channels`: leaving email out on a campaign that already started shows everyone on LinkedIn
   / WhatsApp at once, so the people not paid yet cost 1 credit each. The first call answers `409 confirm_required` with
   the amount and changes nothing; repeat it with `"confirm": true` once the user accepted (`402` when the balance is

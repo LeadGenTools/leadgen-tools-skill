@@ -327,6 +327,11 @@ Each result: `position`, `title`, `url`, `ad_text`, `search_engine`, `first_seen
 
 ### leads
 
+Prospects LeadGen.tools found come back with their email masked (`ma•••@domain`, `email_hidden: true`) and their phone
+and personal LinkedIn / WhatsApp links masked (`contact_hidden: true`) until the prospect is paid: contacted by a
+campaign (1 credit) or exported. What the account saved itself is always shown in full. Never try to rebuild a masked
+value; contact the person through a campaign instead.
+
 - `GET /leads.php?project_id=42&limit=100&offset=0` (limit ≤500) → `total`, `leads[]`: `id`, `email`,
   `firstname`, `lastname`, `company`, `website`, `phones`, `description`, `verified` (1 valid, -1 invalid, 0 unknown),
   `keyword`, `social_media`.
