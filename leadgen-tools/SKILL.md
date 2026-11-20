@@ -90,6 +90,8 @@ Read `credits_used` on every call and keep a running total to report.
 2. **Launching is sending real email to real people.** Never launch a campaign, add prospects to a
    running flow, or send a reply without the user's explicit approval of the emails, the inboxes, the
    daily limit and the number of prospects — unless they gave you a standing rule with a cap.
+   **Ask which channels** before creating a campaign: email, LinkedIn, WhatsApp or a mix (`channels`). Without
+   email nothing is sent by the server: the user's own browser agent works the LinkedIn / WhatsApp lists.
 3. **Quality over volume.** One contact per company by default (`want=1`). Verify emails with a `null`
    grade before sending. Drop duplicates by domain. 20–30 emails per inbox per day on new domains.
 4. **Relevant B2B only.** Contact businesses about something that fits them. Campaigns add an opt-out line

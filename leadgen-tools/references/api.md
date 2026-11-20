@@ -420,8 +420,16 @@ Accounts are connected in the web app only (LeadGen.tools → My email). No acco
 }
 ```
 
-  → `{"campaign_id": 8, "name": "...", "status": "draft"}`. Defaults: `daily_limit` 50, `batch_size` 5.
-  Accounts must belong to the account owning the key.
+  → `{"campaign_id": 8, "name": "...", "status": "draft", "channels": [...]}`. Defaults: `daily_limit` 50,
+  `batch_size` 5. Accounts must belong to the account owning the key.
+
+**Channels.** `"channels": ["email", "linkedin", "whatsapp"]` (any combination; default all three) says how the
+campaign's people are contacted. With `email`, the sequence goes out and `campaigns/linkedin` / `campaigns/whatsapp`
+list each person once their first email is sent. **Without `email`** (e.g. `["linkedin"]`,
+`["linkedin", "whatsapp"]`) nothing is ever emailed: `steps` and `sending_accounts` are optional, people without
+an email address take part, and both lists show everyone as soon as the campaign is started. Optional texts:
+`linkedin_note` (≤300, the connection note), `linkedin_message` (after they accept), `whatsapp_note`; fields
+`{firstname}` `{company}` `{title}` `{sender_name}`. `GET campaigns` returns each campaign's `channels`.
 
 **Email content.** Merge fields: `{firstname}`, `{lastname}`, `{email}`, `{company}`, `{website}`,
 `{icebreaker}` (a personal first line the server writes per prospect from their website; its paragraph is
@@ -449,11 +457,23 @@ suppression list (past unsubscribes / not interested) → `{"campaign_id", "stat
 The server then sends every 5 minutes during business hours on weekdays, with random pacing and
 per-account daily limits; the first email to each prospect costs 1 credit.
 
+A campaign **without the email channel** is started here too: no steps or accounts needed, nothing is sent, and a
+key that may not send can still do it. It loads the project's people (opted-out ones skipped) and costs **1 credit
+per new person found by LeadGen.tools who has a LinkedIn profile or phone** for its channels; the account's own
+imports (`prospects`, `leads`, CSV) and people already paid are free. `{"campaign_id": 8, "quote": true}` only
+answers what it would cost (`new_prospects`, `with_profile_or_phone`, `credits`, `balance`): tell the user before
+starting. Calling it again on a running one loads the people added to the project since. Short balance → `402
+insufficient_credits`.
+
 ### campaigns/control
 
 `POST /campaigns/control.php` body `{"campaign_id": 8, "action": "pause|resume|cancel"}`.
 pause: active→paused · resume: paused→active · cancel: active/paused→cancelled.
 → `{"campaign_id", "previous_status", "status", "message"}`.
+
+`{"campaign_id": 8, "action": "channels", "channels": ["linkedin", "whatsapp"]}` changes the channels. Leaving
+`email` out stops the campaign's emails (the LinkedIn / WhatsApp lists stay); it can be switched back on. A
+campaign started without email can't get it later (`invalid_state`): create an email campaign for that project.
 
 ### campaigns/status
 

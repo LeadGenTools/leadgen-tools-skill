@@ -4,6 +4,10 @@ All notable changes to the LeadGen.tools skill. Versions follow [semver](https:/
 
 ## 1.6.0 · 2026-11-20
 
+- Campaigns have **channels**: `email`, `linkedin`, `whatsapp`, in any combination (`campaigns` POST `channels`,
+  `campaigns/control` action `channels`). A campaign without email sends nothing: its LinkedIn and WhatsApp lists
+  show everyone from the start, people without an email address take part, and `campaigns/launch` quotes its cost
+  with `quote: true`.
 - New `events`: who is exhibiting at a trade show, from the show's own public directory. First event: CES 2027
   (3,700 exhibitors; filter by category, pavilion such as Eureka Park, and country; startups come with stage, funding
   and whether they seek funding). `with_websites=true` finds each company's site. Workflow 9 starts from it.
