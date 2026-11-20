@@ -6,7 +6,7 @@ https://leadgen.tools/v2/api/v1/. With the bundled client: `{baseDir}/scripts/le
 ## Contents
 
 - [Conventions](#conventions) — auth, responses, errors, credits, caching, limits
-- Find prospects: [companies](#companies) · [people](#people) · [resolve](#resolve) · [crawl](#crawl) · [search](#search) · [ads](#ads) · [places/search](#placessearch) · [places/reviews](#placesreviews)
+- Find prospects: [companies](#companies) · [people](#people) · [events](#events) · [resolve](#resolve) · [crawl](#crawl) · [search](#search) · [ads](#ads) · [places/search](#placessearch) · [places/reviews](#placesreviews)
 - Organize and clean: [projects](#projects) · [leads](#leads) · [verify](#verify)
 - Team memory: [contact_check](#contact_check) · [prospects](#prospects) · [activity](#activity)
 - Send: [accounts](#accounts) · [campaigns](#campaigns) · [campaigns/generate](#campaignsgenerate) · [campaigns/steps](#campaignssteps) · [campaigns/launch](#campaignslaunch) · [campaigns/control](#campaignscontrol) · [campaigns/status](#campaignsstatus) · [campaigns/recipients](#campaignsrecipients)
@@ -227,6 +227,18 @@ curl -s "https://leadgen.tools/v2/api/v1/people.php?api_key=$LEADGEN_API_KEY&dom
 
 - Only `A` / `A-` emails are returned. Nobody found → `people: []` + `message`, 0 credits.
 - Small businesses often have no findable person: fall back to the company email from `companies`.
+
+### events
+
+`GET /events.php` — who is exhibiting at a trade show, from the show's own public directory. Free.
+
+- No parameters → `events[]`: `event` (key), `name`, `city`, and the `categories`, `pavilions`, `countries` its filters accept.
+- `?event=ces2027&category=Robotics,Startups&pavilion=Eureka Park&country=United States&limit=50&offset=0`
+  → `total`, `count`, `next_offset` (null at the end), `exhibitors[]`: `id`, `name`, `description`, `booth`, `hall`,
+  `awards[]`, `startup` {`stage`, `funding`, `revenue`, `seeking_funding`} or null, `event_url`.
+- `with_websites=true` (max 20 per call) adds `website`, `domain`, `linkedin`, `website_confidence` to each.
+- Several categories = any of them. Errors `unknown_event` (404), `unknown_category` / `unknown_pavilion` /
+  `unknown_country` (400, the message lists the valid ones), `unavailable` (503: try again in a few minutes).
 
 ### resolve
 

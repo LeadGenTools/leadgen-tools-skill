@@ -4,6 +4,9 @@ All notable changes to the LeadGen.tools skill. Versions follow [semver](https:/
 
 ## 1.6.0 · 2026-11-20
 
+- New `events`: who is exhibiting at a trade show, from the show's own public directory. First event: CES 2027
+  (3,700 exhibitors; filter by category, pavilion such as Eureka Park, and country; startups come with stage, funding
+  and whether they seek funding). `with_websites=true` finds each company's site. Workflow 9 starts from it.
 - `verify` answers with four verdicts instead of two: `valid`, `invalid` (certainly bad), `accept_all` (the domain takes
   any address) and `unknown` (the mail server wouldn't say). Before, everything not confirmed was called invalid and
   good addresses were thrown away. New fields: `score`, `cached`, `unconfirmed`, `details.accept_all`,

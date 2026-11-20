@@ -21,6 +21,7 @@ You bring the judgment and the schedule; LeadGen.tools does the data and the sen
 | **Find companies** in any niche + city/region, with phone, address, rating, reviews, hours | `companies` |
 | **Get their emails** (from their website, or verified by our data partners) | `companies` with `with_emails=true` |
 | **Find the decision maker** (owner, CEO, marketing head…) with a verified email, picked by AI for the user's offer | `people` |
+| **List who exhibits at a trade show** (CES 2027: by category, pavilion, country; startups with stage and funding) | `events` — free |
 | **Turn a list of names into websites** (trade-show exhibitors like CES, award winners, rankings, a spreadsheet) so `people` can find who decides | `resolve` — free |
 | **Research one company** (emails, phones, socials, what they do) | `crawl`, `people?lookup=false` |
 | **Find companies spending on ads** for a keyword | `ads` |

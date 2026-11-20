@@ -238,16 +238,23 @@ send → `POST … "state": "sent"` (or `no_whatsapp`). 10–15 a day at most, 1
 
 Example: "the robotics brands exhibiting at CES 2027, and who handles press and events at each".
 
-1. **Get the names** from the public source (the event's exhibitor directory, the awards page, the user's
-   spreadsheet). Keep what each company does: it helps pick the right one and the right person.
+1. **Get the names.** For an event we read (`GET /events.php` lists them; CES 2027 is `ces2027`):
+   `GET /events.php?event=ces2027&category=Robotics&country=United States&limit=100`, paging with `next_offset`.
+   Filters: `category` (several = any), `pavilion` (`Eureka Park` = the startup area), `country`. Each exhibitor has
+   `name`, `description`, `booth`, `hall`, `awards` and, for startups, `startup` (stage, funding, revenue,
+   `seeking_funding`). Tell the user the `total` before going on. For any other list, take the names from the public
+   source (the awards page, the user's spreadsheet). Keep what each company does: it helps pick the right one and
+   the right person.
 2. **Narrow it with the user** before spending: e.g. only companies that build robots, not chips or sensors.
-3. **Websites**: `POST /resolve.php` in batches of 50 with `context` ("CES 2027 exhibitor, robotics"). Drop
-   `website: null`; check `low` confidence by its title.
+3. **Websites**: `events.php` with `with_websites=true` (20 per call) or `POST /resolve.php` in batches of 50 with
+   `context` ("CES 2027 exhibitor, robotics"). Drop `website: null`; check `low` confidence by its title.
 4. **Who to write to**: `people` per domain with `want=1-2`, an `offer` that says what you ask for and an `ideal`
    naming the role, e.g. `offer="Video coverage of their robots at CES 2027: booth filming, interviews, sponsored
    videos"`, `ideal="PR, communications, marketing or events lead"`. Quote the credits first (2 per person with a
    verified email); `lookup=false` gives names and titles for 1.
-5. **Save** everyone with `prospects` (project named after the list) and `contact_check` them.
+5. **Save** everyone with `prospects` (project named after the list; put the booth and what they show in `notes`)
+   and `contact_check` them. People come with their LinkedIn profile when it is known: the campaign's LinkedIn tasks
+   (`campaigns/linkedin`) then give the invitation for each person once their first email is out.
 6. **Campaign**: write the sequence around the event (dates, booth, what you offer), create it as a draft,
    show it to the user, launch only on their OK. Event lists go cold fast: start 4-6 weeks before the show.
 
