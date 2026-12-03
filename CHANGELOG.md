@@ -2,6 +2,12 @@
 
 All notable changes to the LeadGen.tools skill. Versions follow [semver](https://semver.org).
 
+## 1.6.2 · 2026-12-03
+
+- Free plan: one launched campaign of up to 30 prospects. `campaigns/launch` on a second campaign answers
+  `403 plan_required` (the `message` carries the trial / plans link); the campaign stays a draft, ready to launch.
+- When a paid plan ends, its running campaigns pause that day and resume by themselves when a plan is active again.
+
 ## 1.6.1 · 2026-11-20
 
 - Prospects LeadGen.tools found keep their phone and personal LinkedIn / WhatsApp links hidden, like their email, until

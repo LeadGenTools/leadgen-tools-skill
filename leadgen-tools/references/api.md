@@ -57,6 +57,7 @@ query string.
 | 400 | `campaign_error` / `launch_error` | Campaign create/update/launch failed (see `message`) |
 | 401 | `missing_api_key` / `invalid_api_key` | No key, or key invalid/expired |
 | 402 | `insufficient_credits` | Balance too low (`message` states the balance) |
+| 403 | `plan_required` | The free plan already launched its campaign: this one is ready but needs a plan (the `message` has the trial link) |
 | 404 | `not_found` | Resource doesn't exist or isn't this account's |
 | 405 | `method_not_allowed` | Wrong HTTP method |
 | 409 | `duplicate_project` | A project with that name already exists |
@@ -464,6 +465,10 @@ accounts. Loads every project lead with an email (first one if several), skippin
 suppression list (past unsubscribes / not interested) → `{"campaign_id", "status": "active", "recipients_loaded"}`.
 The server then sends every 5 minutes during business hours on weekdays, with random pacing and
 per-account daily limits; the first email to each prospect costs 1 credit.
+
+**Free plan:** one launched campaign of up to 30 prospects (each with its follow-ups). Launching a second campaign
+answers `403 plan_required`: tell the user their campaign is ready and share the trial / plans link from `message`.
+If a paid plan ends, its running campaigns pause that day and resume by themselves once a plan is active again.
 
 A campaign **without the email channel** is started here too: no steps or accounts needed, nothing is sent, and a
 key that may not send can still do it. It loads the project's people (opted-out ones skipped) and costs **1 credit
